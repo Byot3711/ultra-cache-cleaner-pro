@@ -25,7 +25,9 @@ class UCCP_Settings
     {
         $opts = get_option(self::OPTION_SETTINGS, []);
         $opts['auto_clean'] = !empty($data['auto_clean']);
-        $opts['auto_time']  = isset($data['auto_time']) ? sanitize_text_field($data['auto_time']) : '03:00';
+
+        $time = isset($data['auto_time']) ? sanitize_text_field($data['auto_time']) : '03:00';
+        $opts['auto_time'] = preg_match('/^([01]\d|2[0-3]):([0-5]\d)$/', $time) ? $time : '03:00';
 
         update_option(self::OPTION_SETTINGS, $opts);
         self::schedule($opts['auto_clean'], $opts['auto_time']);

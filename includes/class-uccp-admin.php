@@ -33,16 +33,16 @@ class UCCP_Admin
             <?php self::render_notice(); ?>
 
             <nav class="uccp-tabs">
-                <a href="?page=<?php echo esc_attr($slug); ?>&tab=dashboard" class="<?php echo $tab === 'dashboard' ? 'active' : ''; ?>">
+                <a href="<?php echo esc_url(admin_url('admin.php?page=' . $slug . '&tab=dashboard')); ?>" class="<?php echo $tab === 'dashboard' ? 'active' : ''; ?>">
                     <?php esc_html_e('Dashboard', 'ultra-cache-cleaner'); ?>
                 </a>
-                <a href="?page=<?php echo esc_attr($slug); ?>&tab=advanced" class="<?php echo $tab === 'advanced' ? 'active' : ''; ?>">
+                <a href="<?php echo esc_url(admin_url('admin.php?page=' . $slug . '&tab=advanced')); ?>" class="<?php echo $tab === 'advanced' ? 'active' : ''; ?>">
                     <?php esc_html_e('Advanced Clean', 'ultra-cache-cleaner'); ?>
                 </a>
-                <a href="?page=<?php echo esc_attr($slug); ?>&tab=scheduler" class="<?php echo $tab === 'scheduler' ? 'active' : ''; ?>">
+                <a href="<?php echo esc_url(admin_url('admin.php?page=' . $slug . '&tab=scheduler')); ?>" class="<?php echo $tab === 'scheduler' ? 'active' : ''; ?>">
                     <?php esc_html_e('Auto Schedule', 'ultra-cache-cleaner'); ?>
                 </a>
-                <a href="?page=<?php echo esc_attr($slug); ?>&tab=logs" class="<?php echo $tab === 'logs' ? 'active' : ''; ?>">
+                <a href="<?php echo esc_url(admin_url('admin.php?page=' . $slug . '&tab=logs')); ?>" class="<?php echo $tab === 'logs' ? 'active' : ''; ?>">
                     <?php esc_html_e('Activity Logs', 'ultra-cache-cleaner'); ?>
                 </a>
             </nav>
