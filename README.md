@@ -54,7 +54,7 @@ Plus:
 
 ## 📥 Installation
 
-1. Download the [latest release](../../releases).
+1. Download this repository as a ZIP (**Code → Download ZIP**).
 2. In WordPress admin: **Plugins → Add New → Upload Plugin**.
 3. Select the ZIP and click **Install Now**, then **Activate**.
 4. Open **Ultra Cache** from the admin sidebar.
