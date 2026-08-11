@@ -1,4 +1,4 @@
-# ⚡ Ultra Cache Cleaner Pro
+# ⚡ Ultra Cache Cleaner
 
 **The all-in-one WordPress cache cleaner.** One dashboard, every cache layer, zero guesswork.
 
@@ -7,7 +7,7 @@
 [![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg)](https://php.net)
 [![Version](https://img.shields.io/badge/version-1.0.0-success.svg)](#)
 
-Most cache plugins clean one layer and call it a day. Ultra Cache Cleaner Pro goes further: object cache, transients, database bloat, filesystem cache, OPcache, APCu, PHP sessions, and rewrite rules — all from a single modern dashboard, with one-click "Super Clean" or granular per-layer control.
+Most cache plugins clean one layer and call it a day. Ultra Cache Cleaner goes further: object cache, transients, database bloat, filesystem cache, OPcache, APCu, PHP sessions, and rewrite rules — all from a single modern dashboard, with one-click "Super Clean" or granular per-layer control.
 
 ---
 
