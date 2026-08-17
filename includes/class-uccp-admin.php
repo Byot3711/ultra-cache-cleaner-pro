@@ -25,25 +25,25 @@ class UCCP_Admin
             <div class="uccp-header">
                 <div class="uccp-brand">
                     <span class="uccp-icon">⚡</span>
-                    <h1><?php echo esc_html__('Ultra Cache Cleaner', 'ultra-cache-cleaner'); ?> <span>v<?php echo esc_html(UCCP_VERSION); ?></span></h1>
+                    <h1><?php echo esc_html__('Byot Cache Cleaner', 'byot-cache-cleaner'); ?> <span>v<?php echo esc_html(UCCP_VERSION); ?></span></h1>
                 </div>
-                <p><?php echo esc_html__('Professional multi-level cache cleanup. Everything others haven\'t cleaned yet.', 'ultra-cache-cleaner'); ?></p>
+                <p><?php echo esc_html__('Professional multi-level cache cleanup. Everything others haven\'t cleaned yet.', 'byot-cache-cleaner'); ?></p>
             </div>
 
             <?php self::render_notice(); ?>
 
             <nav class="uccp-tabs">
                 <a href="<?php echo esc_url(admin_url('admin.php?page=' . $slug . '&tab=dashboard')); ?>" class="<?php echo $tab === 'dashboard' ? 'active' : ''; ?>">
-                    <?php esc_html_e('Dashboard', 'ultra-cache-cleaner'); ?>
+                    <?php esc_html_e('Dashboard', 'byot-cache-cleaner'); ?>
                 </a>
                 <a href="<?php echo esc_url(admin_url('admin.php?page=' . $slug . '&tab=advanced')); ?>" class="<?php echo $tab === 'advanced' ? 'active' : ''; ?>">
-                    <?php esc_html_e('Advanced Clean', 'ultra-cache-cleaner'); ?>
+                    <?php esc_html_e('Advanced Clean', 'byot-cache-cleaner'); ?>
                 </a>
                 <a href="<?php echo esc_url(admin_url('admin.php?page=' . $slug . '&tab=scheduler')); ?>" class="<?php echo $tab === 'scheduler' ? 'active' : ''; ?>">
-                    <?php esc_html_e('Auto Schedule', 'ultra-cache-cleaner'); ?>
+                    <?php esc_html_e('Auto Schedule', 'byot-cache-cleaner'); ?>
                 </a>
                 <a href="<?php echo esc_url(admin_url('admin.php?page=' . $slug . '&tab=logs')); ?>" class="<?php echo $tab === 'logs' ? 'active' : ''; ?>">
-                    <?php esc_html_e('Activity Logs', 'ultra-cache-cleaner'); ?>
+                    <?php esc_html_e('Activity Logs', 'byot-cache-cleaner'); ?>
                 </a>
             </nav>
 
@@ -87,41 +87,41 @@ class UCCP_Admin
 
     private static function render_tab_dashboard(string $nonce, string $slug): void
     {
-        $obj       = wp_using_ext_object_cache() ? __('External', 'ultra-cache-cleaner') : __('Internal', 'ultra-cache-cleaner');
+        $obj       = wp_using_ext_object_cache() ? __('External', 'byot-cache-cleaner') : __('Internal', 'byot-cache-cleaner');
         $opcache   = function_exists('opcache_get_status') ? opcache_get_status(false) : false;
-        $opstate   = is_array($opcache) && !empty($opcache['opcache_enabled']) ? __('Active', 'ultra-cache-cleaner') : __('Inactive', 'ultra-cache-cleaner');
-        $apcu      = function_exists('apcu_enabled') && apcu_enabled() ? __('Active', 'ultra-cache-cleaner') : __('Inactive', 'ultra-cache-cleaner');
+        $opstate   = is_array($opcache) && !empty($opcache['opcache_enabled']) ? __('Active', 'byot-cache-cleaner') : __('Inactive', 'byot-cache-cleaner');
+        $apcu      = function_exists('apcu_enabled') && apcu_enabled() ? __('Active', 'byot-cache-cleaner') : __('Inactive', 'byot-cache-cleaner');
         $asset_ver = UCCP_Settings::asset_version();
         ?>
         <div class="uccp-hero-clean">
             <div class="pulse"></div>
-            <h2><?php esc_html_e('SUPER CLEAN ENGINE', 'ultra-cache-cleaner'); ?></h2>
-            <p><?php esc_html_e('Runs a complete cleanup across every cache layer: object cache, database, files, OPcache, APCu, sessions and rewrite rules.', 'ultra-cache-cleaner'); ?></p>
+            <h2><?php esc_html_e('SUPER CLEAN ENGINE', 'byot-cache-cleaner'); ?></h2>
+            <p><?php esc_html_e('Runs a complete cleanup across every cache layer: object cache, database, files, OPcache, APCu, sessions and rewrite rules.', 'byot-cache-cleaner'); ?></p>
             <a href="<?php echo esc_url(admin_url('admin.php?page=' . $slug . '&action=superclean&uccp_nonce=' . $nonce)); ?>" class="uccp-btn uccp-btn-danger">
-                🚀 <?php esc_html_e('RUN SUPER CLEAN NOW', 'ultra-cache-cleaner'); ?>
+                🚀 <?php esc_html_e('RUN SUPER CLEAN NOW', 'byot-cache-cleaner'); ?>
             </a>
         </div>
 
         <div class="uccp-grid">
             <div class="uccp-card">
-                <h3>🗂️ <?php esc_html_e('Object Cache', 'ultra-cache-cleaner'); ?></h3>
-                <p><?php esc_html_e('Clears the internal or external object cache (Memcached/Redis).', 'ultra-cache-cleaner'); ?></p>
+                <h3>🗂️ <?php esc_html_e('Object Cache', 'byot-cache-cleaner'); ?></h3>
+                <p><?php esc_html_e('Clears the internal or external object cache (Memcached/Redis).', 'byot-cache-cleaner'); ?></p>
                 <span class="uccp-badge <?php echo wp_using_ext_object_cache() ? 'uccp-badge-ok' : 'uccp-badge-warn'; ?>"><?php echo esc_html($obj); ?></span>
             </div>
             <div class="uccp-card">
-                <h3>🧹 <?php esc_html_e('OPcache', 'ultra-cache-cleaner'); ?></h3>
-                <p><?php esc_html_e('Resets PHP OPcache to refresh the compiled bytecode.', 'ultra-cache-cleaner'); ?></p>
-                <span class="uccp-badge <?php echo $opstate === __('Active', 'ultra-cache-cleaner') ? 'uccp-badge-ok' : 'uccp-badge-warn'; ?>"><?php echo esc_html($opstate); ?></span>
+                <h3>🧹 <?php esc_html_e('OPcache', 'byot-cache-cleaner'); ?></h3>
+                <p><?php esc_html_e('Resets PHP OPcache to refresh the compiled bytecode.', 'byot-cache-cleaner'); ?></p>
+                <span class="uccp-badge <?php echo $opstate === __('Active', 'byot-cache-cleaner') ? 'uccp-badge-ok' : 'uccp-badge-warn'; ?>"><?php echo esc_html($opstate); ?></span>
             </div>
             <div class="uccp-card">
-                <h3>⚡ <?php esc_html_e('APCu', 'ultra-cache-cleaner'); ?></h3>
-                <p><?php esc_html_e('Clears the APCu cache (Alternative PHP Cache user data).', 'ultra-cache-cleaner'); ?></p>
-                <span class="uccp-badge <?php echo $apcu === __('Active', 'ultra-cache-cleaner') ? 'uccp-badge-ok' : 'uccp-badge-warn'; ?>"><?php echo esc_html($apcu); ?></span>
+                <h3>⚡ <?php esc_html_e('APCu', 'byot-cache-cleaner'); ?></h3>
+                <p><?php esc_html_e('Clears the APCu cache (Alternative PHP Cache user data).', 'byot-cache-cleaner'); ?></p>
+                <span class="uccp-badge <?php echo $apcu === __('Active', 'byot-cache-cleaner') ? 'uccp-badge-ok' : 'uccp-badge-warn'; ?>"><?php echo esc_html($apcu); ?></span>
             </div>
             <div class="uccp-card">
-                <h3>🎨 <?php esc_html_e('Browser Buster', 'ultra-cache-cleaner'); ?></h3>
-                <p><?php esc_html_e('Current asset cache version:', 'ultra-cache-cleaner'); ?> <code><?php echo esc_html($asset_ver); ?></code></p>
-                <span class="uccp-badge uccp-badge-ok"><?php esc_html_e('Ready', 'ultra-cache-cleaner'); ?></span>
+                <h3>🎨 <?php esc_html_e('Browser Buster', 'byot-cache-cleaner'); ?></h3>
+                <p><?php esc_html_e('Current asset cache version:', 'byot-cache-cleaner'); ?> <code><?php echo esc_html($asset_ver); ?></code></p>
+                <span class="uccp-badge uccp-badge-ok"><?php esc_html_e('Ready', 'byot-cache-cleaner'); ?></span>
             </div>
         </div>
         <?php
@@ -130,16 +130,16 @@ class UCCP_Admin
     private static function render_tab_advanced(string $nonce, string $slug): void
     {
         $actions = [
-            ['clean_object',     __('Flush Object Cache', 'ultra-cache-cleaner'), __('Clears objects stored in memory.', 'ultra-cache-cleaner'), '🧠'],
-            ['clean_transients', __('Delete Expired Transients', 'ultra-cache-cleaner'), __('Removes expired and orphaned transients.', 'ultra-cache-cleaner'), '📦'],
-            ['clean_database',   __('Optimize Database', 'ultra-cache-cleaner'), __('Deletes revisions, drafts, spam and optimizes tables.', 'ultra-cache-cleaner'), '🗃️'],
-            ['clean_files',      __('Clean Filesystem Cache', 'ultra-cache-cleaner'), __('Removes files from cache folders.', 'ultra-cache-cleaner'), '📁'],
-            ['clean_opcache',    __('Reset OPcache', 'ultra-cache-cleaner'), __('Full reset of PHP OPcache.', 'ultra-cache-cleaner'), '⚙️'],
-            ['clean_apcu',       __('Clear APCu', 'ultra-cache-cleaner'), __('Clears the APCu user cache.', 'ultra-cache-cleaner'), '💨'],
-            ['clean_sessions',   __('Purge Old Sessions', 'ultra-cache-cleaner'), __('Removes old session files.', 'ultra-cache-cleaner'), '🔒'],
-            ['clean_realpath',   __('Clear Realpath Cache', 'ultra-cache-cleaner'), __('Clears statcache and realpath cache.', 'ultra-cache-cleaner'), '🛤️'],
-            ['clean_rewrite',    __('Flush Rewrite Rules', 'ultra-cache-cleaner'), __('Rebuilds rewrite rules.', 'ultra-cache-cleaner'), '🔗'],
-            ['bust_browser',     __('Bust Browser Cache', 'ultra-cache-cleaner'), __('Increments the asset version.', 'ultra-cache-cleaner'), '🎨'],
+            ['clean_object',     __('Flush Object Cache', 'byot-cache-cleaner'), __('Clears objects stored in memory.', 'byot-cache-cleaner'), '🧠'],
+            ['clean_transients', __('Delete Expired Transients', 'byot-cache-cleaner'), __('Removes expired and orphaned transients.', 'byot-cache-cleaner'), '📦'],
+            ['clean_database',   __('Optimize Database', 'byot-cache-cleaner'), __('Deletes revisions, drafts, spam and optimizes tables.', 'byot-cache-cleaner'), '🗃️'],
+            ['clean_files',      __('Clean Filesystem Cache', 'byot-cache-cleaner'), __('Removes files from cache folders.', 'byot-cache-cleaner'), '📁'],
+            ['clean_opcache',    __('Reset OPcache', 'byot-cache-cleaner'), __('Full reset of PHP OPcache.', 'byot-cache-cleaner'), '⚙️'],
+            ['clean_apcu',       __('Clear APCu', 'byot-cache-cleaner'), __('Clears the APCu user cache.', 'byot-cache-cleaner'), '💨'],
+            ['clean_sessions',   __('Purge Old Sessions', 'byot-cache-cleaner'), __('Removes old session files.', 'byot-cache-cleaner'), '🔒'],
+            ['clean_realpath',   __('Clear Realpath Cache', 'byot-cache-cleaner'), __('Clears statcache and realpath cache.', 'byot-cache-cleaner'), '🛤️'],
+            ['clean_rewrite',    __('Flush Rewrite Rules', 'byot-cache-cleaner'), __('Rebuilds rewrite rules.', 'byot-cache-cleaner'), '🔗'],
+            ['bust_browser',     __('Bust Browser Cache', 'byot-cache-cleaner'), __('Increments the asset version.', 'byot-cache-cleaner'), '🎨'],
         ];
         ?>
         <div class="uccp-grid">
@@ -148,7 +148,7 @@ class UCCP_Admin
                 <h3><?php echo esc_html($act[3] . ' ' . $act[1]); ?></h3>
                 <p><?php echo esc_html($act[2]); ?></p>
                 <a href="<?php echo esc_url(admin_url('admin.php?page=' . $slug . '&action=' . $act[0] . '&uccp_nonce=' . $nonce)); ?>" class="uccp-btn uccp-btn-ghost">
-                    <?php esc_html_e('Execute', 'ultra-cache-cleaner'); ?>
+                    <?php esc_html_e('Execute', 'byot-cache-cleaner'); ?>
                 </a>
             </div>
             <?php endforeach; ?>
@@ -160,25 +160,25 @@ class UCCP_Admin
     {
         ?>
         <div class="uccp-card uccp-card-wide">
-            <h3>⏰ <?php esc_html_e('Auto Schedule Settings', 'ultra-cache-cleaner'); ?></h3>
+            <h3>⏰ <?php esc_html_e('Auto Schedule Settings', 'byot-cache-cleaner'); ?></h3>
             <form method="post" action="<?php echo esc_url(admin_url('admin.php?page=' . $slug . '&action=save_settings&uccp_nonce=' . $nonce)); ?>">
                 <div class="uccp-form-group">
                     <label>
                         <input type="checkbox" name="uccp_auto_clean" value="1" <?php checked($opts['auto_clean']); ?>>
-                        <?php esc_html_e('Enable Daily Auto Clean', 'ultra-cache-cleaner'); ?>
+                        <?php esc_html_e('Enable Daily Auto Clean', 'byot-cache-cleaner'); ?>
                     </label>
                 </div>
                 <div class="uccp-form-group">
-                    <label for="uccp_auto_time"><?php esc_html_e('Run Time (server timezone)', 'ultra-cache-cleaner'); ?></label>
+                    <label for="uccp_auto_time"><?php esc_html_e('Run Time (server timezone)', 'byot-cache-cleaner'); ?></label>
                     <input type="time" id="uccp_auto_time" name="uccp_auto_time" value="<?php echo esc_attr($opts['auto_time']); ?>" required>
                 </div>
-                <button type="submit" class="uccp-btn uccp-btn-primary">💾 <?php esc_html_e('Save Schedule', 'ultra-cache-cleaner'); ?></button>
+                <button type="submit" class="uccp-btn uccp-btn-primary">💾 <?php esc_html_e('Save Schedule', 'byot-cache-cleaner'); ?></button>
             </form>
             <?php if ($opts['auto_clean'] && ($next = wp_next_scheduled(UCCP_Settings::CRON_HOOK))): ?>
                 <p class="uccp-next-run">
                     <?php
                     /* translators: %s: Date/time string */
-                    echo esc_html(sprintf(__('Next scheduled run: %s', 'ultra-cache-cleaner'), wp_date(get_option('date_format') . ' ' . get_option('time_format'), $next)));
+                    echo esc_html(sprintf(__('Next scheduled run: %s', 'byot-cache-cleaner'), wp_date(get_option('date_format') . ' ' . get_option('time_format'), $next)));
                     ?>
                 </p>
             <?php endif; ?>
@@ -191,19 +191,19 @@ class UCCP_Admin
         ?>
         <div class="uccp-table-wrap">
             <div class="uccp-table-header">
-                <h3>📋 <?php esc_html_e('Activity Log', 'ultra-cache-cleaner'); ?></h3>
+                <h3>📋 <?php esc_html_e('Activity Log', 'byot-cache-cleaner'); ?></h3>
                 <a href="<?php echo esc_url(admin_url('admin.php?page=' . $slug . '&action=clear_logs&uccp_nonce=' . $nonce)); ?>" class="uccp-btn uccp-btn-ghost">
-                    <?php esc_html_e('Clear Logs', 'ultra-cache-cleaner'); ?>
+                    <?php esc_html_e('Clear Logs', 'byot-cache-cleaner'); ?>
                 </a>
             </div>
             <?php if (empty($logs)): ?>
-                <p><?php esc_html_e('No activity logged yet.', 'ultra-cache-cleaner'); ?></p>
+                <p><?php esc_html_e('No activity logged yet.', 'byot-cache-cleaner'); ?></p>
             <?php else: ?>
             <table class="uccp-table">
                 <thead>
                     <tr>
-                        <th><?php esc_html_e('Date & Time', 'ultra-cache-cleaner'); ?></th>
-                        <th><?php esc_html_e('Action', 'ultra-cache-cleaner'); ?></th>
+                        <th><?php esc_html_e('Date & Time', 'byot-cache-cleaner'); ?></th>
+                        <th><?php esc_html_e('Action', 'byot-cache-cleaner'); ?></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -223,30 +223,30 @@ class UCCP_Admin
     public static function render_dashboard_widget(): void
     {
         $logs = UCCP_Logger::all();
-        $last = !empty($logs) ? end($logs)['time'] : __('Never', 'ultra-cache-cleaner');
-        $obj  = wp_using_ext_object_cache() ? __('Yes', 'ultra-cache-cleaner') : __('No', 'ultra-cache-cleaner');
+        $last = !empty($logs) ? end($logs)['time'] : __('Never', 'byot-cache-cleaner');
+        $obj  = wp_using_ext_object_cache() ? __('Yes', 'byot-cache-cleaner') : __('No', 'byot-cache-cleaner');
         ?>
         <div class="uccp-widget-grid">
             <div class="uccp-widget-item">
                 <strong><?php echo esc_html($obj); ?></strong>
-                <span><?php esc_html_e('Object Cache', 'ultra-cache-cleaner'); ?></span>
+                <span><?php esc_html_e('Object Cache', 'byot-cache-cleaner'); ?></span>
             </div>
             <div class="uccp-widget-item">
                 <strong><?php echo esc_html(count($logs)); ?></strong>
-                <span><?php esc_html_e('Total Runs', 'ultra-cache-cleaner'); ?></span>
+                <span><?php esc_html_e('Total Runs', 'byot-cache-cleaner'); ?></span>
             </div>
             <div class="uccp-widget-item">
                 <strong><?php echo esc_html($last); ?></strong>
-                <span><?php esc_html_e('Last Clean', 'ultra-cache-cleaner'); ?></span>
+                <span><?php esc_html_e('Last Clean', 'byot-cache-cleaner'); ?></span>
             </div>
             <div class="uccp-widget-item">
                 <strong><?php echo esc_html(UCCP_Settings::asset_version()); ?></strong>
-                <span><?php esc_html_e('Asset Ver', 'ultra-cache-cleaner'); ?></span>
+                <span><?php esc_html_e('Asset Ver', 'byot-cache-cleaner'); ?></span>
             </div>
         </div>
         <p class="uccp-widget-footer">
             <a href="<?php echo esc_url(admin_url('admin.php?page=' . UCCP_Plugin::SLUG)); ?>" class="button button-primary">
-                <?php esc_html_e('Open Ultra Cache Cleaner', 'ultra-cache-cleaner'); ?>
+                <?php esc_html_e('Open Byot Cache Cleaner', 'byot-cache-cleaner'); ?>
             </a>
         </p>
         <?php

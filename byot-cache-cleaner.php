@@ -1,23 +1,23 @@
 <?php
 /**
- * Plugin Name: Ultra Cache Cleaner
- * Plugin URI:  https://github.com/Byot3711/ultra-cache-cleaner
+ * Plugin Name: Byot Cache Cleaner
+ * Plugin URI:  https://github.com/Byot3711/ultra-cache-cleaner-pro
  * Description: All-in-one plugin for complete WordPress cache cleanup: object cache, transients, database, files, OPcache, APCu, sessions and rewrite rules. Modern UI, intuitive administration and full activity log.
- * Version:     1.0.0
+ * Version:     1.0.1
  * Author:      Byot36
  * Author URI:  https://github.com/Byot3711
  * License:     GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Requires PHP: 7.4
  * Requires at least: 5.8
- * Text Domain: ultra-cache-cleaner
+ * Text Domain: byot-cache-cleaner
  */
 
 if (!defined('ABSPATH')) {
     exit;
 }
 
-define('UCCP_VERSION', '1.0.0');
+define('UCCP_VERSION', '1.0.1');
 define('UCCP_FILE', __FILE__);
 define('UCCP_PATH', plugin_dir_path(__FILE__));
 define('UCCP_URL', plugin_dir_url(__FILE__));

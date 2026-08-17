@@ -78,7 +78,7 @@ class UCCP_Cleaner
     {
         $paths = [
             WP_CONTENT_DIR . '/cache/',
-            WP_CONTENT_DIR . '/uploads/cache/',
+            wp_upload_dir()['basedir'] . '/cache/',
             WP_CONTENT_DIR . '/et-cache/',
             WP_CONTENT_DIR . '/wfcache/',
             WP_CONTENT_DIR . '/wp-rocket-config/',

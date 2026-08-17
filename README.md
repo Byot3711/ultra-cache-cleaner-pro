@@ -1,13 +1,13 @@
-# ⚡ Ultra Cache Cleaner
+# ⚡ Byot Cache Cleaner
 
 **The all-in-one WordPress cache cleaner.** One dashboard, every cache layer, zero guesswork.
 
 [![License: GPL v2](https://img.shields.io/badge/license-GPL%20v2-blue.svg)](LICENSE)
 [![WordPress](https://img.shields.io/badge/WordPress-5.8%2B-21759b.svg)](https://wordpress.org)
 [![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg)](https://php.net)
-[![Version](https://img.shields.io/badge/version-1.0.0-success.svg)](#)
+[![Version](https://img.shields.io/badge/version-1.0.1-success.svg)](#)
 
-Most cache plugins clean one layer and call it a day. Ultra Cache Cleaner goes further: object cache, transients, database bloat, filesystem cache, OPcache, APCu, PHP sessions, and rewrite rules — all from a single modern dashboard, with one-click "Super Clean" or granular per-layer control.
+Most cache plugins clean one layer and call it a day. Byot Cache Cleaner goes further: object cache, transients, database bloat, filesystem cache, OPcache, APCu, PHP sessions, and rewrite rules — all from a single modern dashboard, with one-click "Super Clean" or granular per-layer control.
 
 ---
 
@@ -57,7 +57,7 @@ Plus:
 1. Download this repository as a ZIP (**Code → Download ZIP**).
 2. In WordPress admin: **Plugins → Add New → Upload Plugin**.
 3. Select the ZIP and click **Install Now**, then **Activate**.
-4. Open **Ultra Cache** from the admin sidebar.
+4. Open **Byot Cache** from the admin sidebar.
 
 ## 🚀 Usage
 

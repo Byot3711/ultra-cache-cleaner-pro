@@ -1,10 +1,10 @@
-=== Ultra Cache Cleaner ===
-Contributors: byot3711
+=== Byot Cache Cleaner ===
+Contributors: byot
 Tags: cache, performance, cleanup, database, optimization
 Requires at least: 5.8
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ All-in-one WordPress cache cleaner: object cache, transients, database, files, O
 
 == Description ==
 
-Ultra Cache Cleaner clears every cache layer a WordPress site typically accumulates, from a single modern dashboard, instead of hunting through several different tools.
+Byot Cache Cleaner clears every cache layer a WordPress site typically accumulates, from a single modern dashboard, instead of hunting through several different tools.
 
 **What it cleans:**
 
@@ -46,15 +46,15 @@ Those two actions only have an effect if the corresponding PHP extension is inst
 == Installation ==
 
 1. In your WordPress admin, go to Plugins → Add New.
-2. Search for "Ultra Cache Cleaner".
+2. Search for "Byot Cache Cleaner".
 3. Click Install Now, then Activate.
-4. Open "Ultra Cache" from the admin menu to get started.
+4. Open "Byot Cache" from the admin menu to get started.
 
 Manual installation:
 
 1. Upload the plugin folder to `/wp-content/plugins/`.
 2. Activate the plugin through the "Plugins" menu in WordPress.
-3. Open "Ultra Cache" from the admin menu.
+3. Open "Byot Cache" from the admin menu.
 
 == Frequently Asked Questions ==
 
@@ -81,10 +81,14 @@ No. All actions run locally against your own site's cache, database, and filesys
 
 == Changelog ==
 
+= 1.0.1 =
+* Renamed the plugin.
+* Fixed the uploads-directory path to resolve through wp_upload_dir() instead of a hardcoded path.
+
 = 1.0.0 =
 * Initial release.
 
 == Upgrade Notice ==
 
-= 1.0.0 =
-Initial release.
+= 1.0.1 =
+Renamed plugin, minor path fix.

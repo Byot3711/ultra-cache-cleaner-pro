@@ -9,7 +9,7 @@ if (!defined('ABSPATH')) {
 
 final class UCCP_Plugin
 {
-    const SLUG = 'ultra-cache-cleaner';
+    const SLUG = 'byot-cache-cleaner';
 
     private static $instance = null;
 
@@ -34,7 +34,7 @@ final class UCCP_Plugin
 
     public static function on_activate(): void
     {
-        UCCP_Logger::add(__('Plugin activated. Ready to clean.', 'ultra-cache-cleaner'));
+        UCCP_Logger::add(__('Plugin activated. Ready to clean.', 'byot-cache-cleaner'));
         UCCP_Settings::bump_asset_version();
     }
 
@@ -46,8 +46,8 @@ final class UCCP_Plugin
     public function register_menu(): void
     {
         add_menu_page(
-            __('Ultra Cache Cleaner', 'ultra-cache-cleaner'),
-            __('Ultra Cache', 'ultra-cache-cleaner'),
+            __('Byot Cache Cleaner', 'byot-cache-cleaner'),
+            __('Byot Cache', 'byot-cache-cleaner'),
             'manage_options',
             self::SLUG,
             [UCCP_Admin::class, 'render_page'],
@@ -57,8 +57,8 @@ final class UCCP_Plugin
 
         add_submenu_page(
             self::SLUG,
-            __('Dashboard', 'ultra-cache-cleaner'),
-            __('Dashboard', 'ultra-cache-cleaner'),
+            __('Dashboard', 'byot-cache-cleaner'),
+            __('Dashboard', 'byot-cache-cleaner'),
             'manage_options',
             self::SLUG,
             [UCCP_Admin::class, 'render_page']
@@ -82,7 +82,7 @@ final class UCCP_Plugin
     public function action_links(array $links): array
     {
         $url = admin_url('admin.php?page=' . self::SLUG);
-        $links[] = sprintf('<a href="%s">%s</a>', esc_url($url), esc_html__('Clean Now', 'ultra-cache-cleaner'));
+        $links[] = sprintf('<a href="%s">%s</a>', esc_url($url), esc_html__('Clean Now', 'byot-cache-cleaner'));
         return $links;
     }
 
@@ -94,9 +94,9 @@ final class UCCP_Plugin
 
         $wp_admin_bar->add_node([
             'id'    => 'uccp-clean',
-            'title' => '<span class="ab-icon dashicons dashicons-trash"></span> ' . __('Clean Cache', 'ultra-cache-cleaner'),
+            'title' => '<span class="ab-icon dashicons dashicons-trash"></span> ' . __('Clean Cache', 'byot-cache-cleaner'),
             'href'  => wp_nonce_url(admin_url('admin.php?page=' . self::SLUG . '&action=superclean'), 'uccp_nonce', 'uccp_nonce'),
-            'meta'  => ['title' => __('Run Ultra Cache Cleaner', 'ultra-cache-cleaner')],
+            'meta'  => ['title' => __('Run Byot Cache Cleaner', 'byot-cache-cleaner')],
         ]);
     }
 
@@ -104,7 +104,7 @@ final class UCCP_Plugin
     {
         wp_add_dashboard_widget(
             'uccp_dashboard_widget',
-            __('Ultra Cache Status', 'ultra-cache-cleaner'),
+            __('Byot Cache Status', 'byot-cache-cleaner'),
             [UCCP_Admin::class, 'render_dashboard_widget']
         );
     }
@@ -121,25 +121,25 @@ final class UCCP_Plugin
         }
 
         if (!current_user_can('manage_options')) {
-            wp_die(esc_html__('Insufficient permissions.', 'ultra-cache-cleaner'));
+            wp_die(esc_html__('Insufficient permissions.', 'byot-cache-cleaner'));
         }
 
         if (!isset($_GET['uccp_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_GET['uccp_nonce'])), 'uccp_nonce')) {
-            wp_die(esc_html__('Security check failed.', 'ultra-cache-cleaner'));
+            wp_die(esc_html__('Security check failed.', 'byot-cache-cleaner'));
         }
 
         $actions = [
-            'superclean'       => ['label' => __('All Layers', 'ultra-cache-cleaner'), 'callback' => [UCCP_Cleaner::class, 'super_clean']],
-            'clean_object'     => ['label' => __('Object Cache', 'ultra-cache-cleaner'), 'callback' => [UCCP_Cleaner::class, 'object_cache']],
-            'clean_transients' => ['label' => __('Transients', 'ultra-cache-cleaner'), 'callback' => [UCCP_Cleaner::class, 'transients']],
-            'clean_database'   => ['label' => __('Database', 'ultra-cache-cleaner'), 'callback' => [UCCP_Cleaner::class, 'database']],
-            'clean_files'      => ['label' => __('Filesystem Cache', 'ultra-cache-cleaner'), 'callback' => [UCCP_Cleaner::class, 'filesystem_cache']],
-            'clean_opcache'    => ['label' => __('OPcache', 'ultra-cache-cleaner'), 'callback' => [UCCP_Cleaner::class, 'opcache']],
-            'clean_apcu'       => ['label' => __('APCu', 'ultra-cache-cleaner'), 'callback' => [UCCP_Cleaner::class, 'apcu']],
-            'clean_sessions'   => ['label' => __('Sessions', 'ultra-cache-cleaner'), 'callback' => [UCCP_Cleaner::class, 'sessions']],
-            'clean_realpath'   => ['label' => __('Realpath Cache', 'ultra-cache-cleaner'), 'callback' => [UCCP_Cleaner::class, 'realpath_cache']],
-            'clean_rewrite'    => ['label' => __('Rewrite Rules', 'ultra-cache-cleaner'), 'callback' => [UCCP_Cleaner::class, 'rewrite_rules']],
-            'bust_browser'     => ['label' => __('Browser Cache', 'ultra-cache-cleaner'), 'callback' => [UCCP_Cleaner::class, 'bust_browser_cache']],
+            'superclean'       => ['label' => __('All Layers', 'byot-cache-cleaner'), 'callback' => [UCCP_Cleaner::class, 'super_clean']],
+            'clean_object'     => ['label' => __('Object Cache', 'byot-cache-cleaner'), 'callback' => [UCCP_Cleaner::class, 'object_cache']],
+            'clean_transients' => ['label' => __('Transients', 'byot-cache-cleaner'), 'callback' => [UCCP_Cleaner::class, 'transients']],
+            'clean_database'   => ['label' => __('Database', 'byot-cache-cleaner'), 'callback' => [UCCP_Cleaner::class, 'database']],
+            'clean_files'      => ['label' => __('Filesystem Cache', 'byot-cache-cleaner'), 'callback' => [UCCP_Cleaner::class, 'filesystem_cache']],
+            'clean_opcache'    => ['label' => __('OPcache', 'byot-cache-cleaner'), 'callback' => [UCCP_Cleaner::class, 'opcache']],
+            'clean_apcu'       => ['label' => __('APCu', 'byot-cache-cleaner'), 'callback' => [UCCP_Cleaner::class, 'apcu']],
+            'clean_sessions'   => ['label' => __('Sessions', 'byot-cache-cleaner'), 'callback' => [UCCP_Cleaner::class, 'sessions']],
+            'clean_realpath'   => ['label' => __('Realpath Cache', 'byot-cache-cleaner'), 'callback' => [UCCP_Cleaner::class, 'realpath_cache']],
+            'clean_rewrite'    => ['label' => __('Rewrite Rules', 'byot-cache-cleaner'), 'callback' => [UCCP_Cleaner::class, 'rewrite_rules']],
+            'bust_browser'     => ['label' => __('Browser Cache', 'byot-cache-cleaner'), 'callback' => [UCCP_Cleaner::class, 'bust_browser_cache']],
         ];
 
         try {
@@ -148,27 +148,27 @@ final class UCCP_Plugin
                 UCCP_Settings::bump_asset_version();
 
                 if ($action === 'superclean') {
-                    UCCP_Logger::add(__('SUPER CLEAN executed – all layers.', 'ultra-cache-cleaner'));
-                    $this->queue_notice(__('Super Clean completed successfully! All cache layers cleared.', 'ultra-cache-cleaner'), 'success');
+                    UCCP_Logger::add(__('SUPER CLEAN executed – all layers.', 'byot-cache-cleaner'));
+                    $this->queue_notice(__('Super Clean completed successfully! All cache layers cleared.', 'byot-cache-cleaner'), 'success');
                 } else {
-                    UCCP_Logger::add(sprintf(__('Cleaned: %s', 'ultra-cache-cleaner'), $actions[$action]['label']));
-                    $this->queue_notice(sprintf(esc_html__('%s cleaned successfully.', 'ultra-cache-cleaner'), $actions[$action]['label']), 'success');
+                    UCCP_Logger::add(sprintf(__('Cleaned: %s', 'byot-cache-cleaner'), $actions[$action]['label']));
+                    $this->queue_notice(sprintf(esc_html__('%s cleaned successfully.', 'byot-cache-cleaner'), $actions[$action]['label']), 'success');
                 }
             } elseif ($action === 'save_settings') {
                 UCCP_Settings::save([
                     'auto_clean' => isset($_POST['uccp_auto_clean']),
                     'auto_time'  => isset($_POST['uccp_auto_time']) ? sanitize_text_field(wp_unslash($_POST['uccp_auto_time'])) : '03:00',
                 ]);
-                UCCP_Logger::add(__('Settings updated.', 'ultra-cache-cleaner'));
-                $this->queue_notice(__('Settings saved.', 'ultra-cache-cleaner'), 'success');
+                UCCP_Logger::add(__('Settings updated.', 'byot-cache-cleaner'));
+                $this->queue_notice(__('Settings saved.', 'byot-cache-cleaner'), 'success');
             } elseif ($action === 'clear_logs') {
                 UCCP_Logger::clear();
-                $this->queue_notice(__('Logs cleared.', 'ultra-cache-cleaner'), 'success');
+                $this->queue_notice(__('Logs cleared.', 'byot-cache-cleaner'), 'success');
             }
         } catch (\Throwable $e) {
             $error = sprintf(
                 /* translators: 1: error message, 2: file, 3: line number */
-                __('Cleanup step failed: %1$s (in %2$s on line %3$d)', 'ultra-cache-cleaner'),
+                __('Cleanup step failed: %1$s (in %2$s on line %3$d)', 'byot-cache-cleaner'),
                 $e->getMessage(),
                 str_replace(UCCP_PATH, '', $e->getFile()),
                 $e->getLine()
